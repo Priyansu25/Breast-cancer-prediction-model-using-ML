@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction Model</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .ribbon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            overflow: hidden;
+        }
+        
+        .ribbon span {
+            position: absolute;
+            top: 16px;
+            right: -20px;
+            transform: rotate(45deg);
+            width: 100px;
+            padding: 5px 0;
+            background: #e74c3c;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-container {
+            padding: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3498db;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e6e9ec;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .help-text {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            display: block;
+            margin: 30px auto 10px;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, #2980b9, #3498db);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .info-box {
+            background: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        .info-box h3 {
+            margin-bottom: 8px;
+            color: #3498db;
+            font-size: 16px;
+        }
+        
+        .info-box ul {
+            padding-left: 20px;
+        }
+        
+        .info-box li {
+            margin-bottom: 5px;
+        }
+        
+        /* Result cards styling */
+        .card {
+            width: 320px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img-container {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cancerous .card-header {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+        }
+        
+        .non-cancerous .card-header {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+        }
+        
+        .card-header {
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .card-text {
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+        
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            input[type="text"] {
+                padding: 12px 12px 12px 40px;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="ribbon"><span>MEDICAL</span></div>
+            <h1>Breast Cancer Prediction Model</h1>
+            <p>Advanced analysis for early detection</p>
+        </div>
+        
+        <div class="form-container">
+            <form action="/predict" method="POST">
+                <div class="input-group">
+                    <label for="feature-input"><i class="fas fa-medical-signature"></i> Input Medical Breast Cancer Features</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-stethoscope"></i>
+                        <input type="text" name="feature" id="feature-input" placeholder="Enter comma-separated medical values">
+                    </div>
+                    <p class="help-text">Please enter all 30 features separated by commas (e.g., 12.34, 5.67, 23.45, ...)</p>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-heart-pulse"></i> Analyze & Predict
+                </button>
+            </form>
+            
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> About This Tool</h3>
+                <p>This prediction model uses machine learning to analyze breast cancer features including:</p>
+                <ul>
+                    <li>Radius, texture, and perimeter of cells</li>
+                    <li>Area, smoothness, and compactness</li>
+                    <li>Concavity and concave points</li>
+                    <li>Symmetry and fractal dimension</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    {% for i in message %}
+    {% if i=="Cancerous" %}
+    <div class="card cancerous">
+        <div class="card-img-container">
+            <img src="{{url_for('static', filename='cancerous.jpg')}}" alt="Cancerous cells image" class="card-img">
+        </div>
+        <div class="card-header">
+            <h3>Cancerous Detection</h3>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Maligant Tumor Detected</h5>
+            <p class="card-text">Our analysis indicates the presence of cancerous cells. Please consult with an oncologist for further evaluation and treatment options.</p>
+        </div>
+    </div> 
+    {% else %}
+    <div class="card non-cancerous">
+        <div class="card-img-container">
+            <img src="{{url_for('static', filename='non-cancerous.jpg')}}" alt="Non-cancerous cells image" class="card-img">
+        </div>
+        <div class="card-header">
+            <h3>Non-Cancerous Result</h3>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Bengin Condition</h5>
+            <p class="card-text">Our analysis indicates no signs of cancerous cells. Regular check-ups are still recommended as part of a preventive healthcare routine.</p>
+        </div>
+    </div>
+
+    {% endif %}
+    {% endfor %}
+
+    <div class="footer">
+        <p>© 2023 Medical Prediction System | Privacy Policy | Terms of Use</p>
+    </div>
+</body>
+</html>
