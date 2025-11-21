@@ -1,1 +1,2 @@
 # Breast-cancer-prediction-model-using-ML
+Breast Cancer Prediction System – Developed a machine learning–based web application using Python and key data cleaning and ML libraries to predict whether a breast tumor is malignant or benign based on diagnostic parameters. The model was integrated into a Flask backend, with a responsive HTML/CSS frontend to enable smooth user interaction. This project demonstrates end-to-end development, including data preprocessing, model training, API integration, and frontend deployment.
